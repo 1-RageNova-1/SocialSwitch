@@ -127,7 +127,7 @@ function updateViewBounds(bounds) {
 }
 
 function createSocialView(profile) {
-  const partition = \`persist:socialswitch-\${profile.id}\`;
+  const partition = `persist:socialswitch-${profile.id}`;
   const ses = session.fromPartition(partition);
   const view = new WebContentsView({
     webPreferences: {
@@ -141,7 +141,7 @@ function createSocialView(profile) {
   if (profile.service === 'snapchat') {
     const chromeVersion = process.versions.chrome;
     const chromeUserAgent =
-      \`Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/\${chromeVersion} Safari/537.36\`;
+      `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVersion} Safari/537.36`;
     view.webContents.setUserAgent(chromeUserAgent);
   }
 
@@ -276,7 +276,7 @@ ipcMain.handle('profiles:remove', async (_event, id) => {
     views.delete(id);
   }
 
-  const ses = session.fromPartition(\`persist:socialswitch-\${id}\`);
+  const ses = session.fromPartition(`persist:socialswitch-${id}`);
   await ses.clearStorageData();
   await ses.clearCache();
 
