@@ -3,6 +3,7 @@ const $ = selector => document.querySelector(selector);
 const accountList = $('#account-list');
 const folderList = $('#folder-list');
 const dialog = $('#add-dialog');
+const renameDialog = $('#rename-dialog');
 const loadingIndicator = $('#loading-indicator');
 const welcome = $('#welcome');
 const errorToast = $('#error-toast');
@@ -23,6 +24,7 @@ let state = {
   folders: { ...DEFAULT_FOLDERS }
 };
 let selectedFolder = 'perso';
+let folderBeingRenamed = null;
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -53,19 +55,19 @@ function updateSelectedServiceIcon() {
   const icon = $('#selected-service-icon');
   if (!meta || !icon) return;
   icon.src = meta.icon;
-  icon.alt = \`\${meta.name} logo\`;
-  icon.className = \`service-preview-icon service-icon-\${service}\`;
+  icon.alt = meta.name + ' logo';
+  icon.className = 'service-preview-icon service-icon-' + service;
 }
 
 function render() {
   for (const folderId of Object.keys(DEFAULT_FOLDERS)) {
-    const button = folderList.querySelector(\`[data-folder="\${folderId}"]\`);
+    const button = folderList.querySelector('[data-folder="' + folderId + '"]');
     if (!button) continue;
     const name = state.folders?.[folderId] || DEFAULT_FOLDERS[folderId];
     button.querySelector('.folder-name').textContent = name;
     button.querySelector('.folder-count').textContent = getFolderProfiles(folderId).length;
     button.classList.toggle('active', folderId === selectedFolder);
-    button.title = \`Right-click to rename \${name}\`;
+    button.title = 'Right-click to rename ' + name;
   }
 
   const visibleProfiles = getFolderProfiles(selectedFolder);
@@ -73,23 +75,16 @@ function render() {
     ? visibleProfiles.map(profile => {
         const meta = SERVICE_META[profile.service];
         if (!meta) return '';
-        return \`
-          <button class="account-item \${profile.id === state.activeProfileId ? 'active' : ''}"
-            data-account="\${escapeHtml(profile.id)}">
-            <span class="account-service-icon account-icon-\${escapeHtml(profile.service)}">
-              <img src="\${meta.icon}" alt="\${meta.name}" draggable="false">
-            </span>
-            <span class="account-label">\${escapeHtml(profile.label)}</span>
-          </button>
-        \`;
+        return '<button class="account-item ' +
+          (profile.id === state.activeProfileId ? 'active' : '') +
+          '" data-account="' + escapeHtml(profile.id) + '">' +
+          '<span class="account-service-icon account-icon-' + escapeHtml(profile.service) + '">' +
+          '<img src="' + meta.icon + '" alt="' + meta.name + '" draggable="false">' +
+          '</span><span class="account-label">' + escapeHtml(profile.label) +
+          '</span></button>';
       }).join('')
-    : \`
-      <div class="empty-folder">
-        <span class="empty-folder-icon">▱</span>
-        <span>No accounts yet</span>
-        <small>Add an account to this space.</small>
-      </div>
-    \`;
+    : '<div class="empty-folder"><span class="empty-folder-icon">▱</span>' +
+      '<span>No accounts yet</span><small>Add an account to this space.</small></div>';
   updateWelcome();
 }
 
@@ -116,34 +111,55 @@ folderList.addEventListener('click', async event => {
   }
 });
 
-// Rename a folder with the native dialog. Right-click either folder.
-folderList.addEventListener('contextmenu', async event => {
+// Right-click a folder to rename it.
+folderList.addEventListener('contextmenu', event => {
   const button = event.target.closest('[data-folder]');
   if (!button) return;
   event.preventDefault();
 
-  const folderId = button.dataset.folder;
-  const currentName = state.folders?.[folderId] || DEFAULT_FOLDERS[folderId];
-  const requestedName = prompt(\`Rename folder "\${currentName}" to:\`, currentName);
-  if (requestedName === null) return;
+  folderBeingRenamed = button.dataset.folder;
+  const currentName = state.folders?.[folderBeingRenamed] || DEFAULT_FOLDERS[folderBeingRenamed];
+  $('#rename-folder-name').value = currentName;
+  renameDialog.showModal();
+  $('#rename-folder-name').focus();
+  $('#rename-folder-name').select();
+});
 
-  const newName = requestedName.trim();
+$('#cancel-rename').addEventListener('click', () => renameDialog.close());
+
+renameDialog.addEventListener('close', () => {
+  folderBeingRenamed = null;
+});
+
+$('#rename-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!folderBeingRenamed) return;
+
+  const input = $('#rename-folder-name');
+  const newName = input.value.trim();
   if (!newName) {
-    showError('Folder name cannot be empty.');
+    input.setCustomValidity('Enter a folder name.');
+    input.reportValidity();
     return;
   }
-  if (newName.length > 32) {
-    showError('Folder names must be 32 characters or fewer.');
-    return;
-  }
+  input.setCustomValidity('');
 
+  const saveButton = $('#save-folder-name');
+  saveButton.disabled = true;
   try {
-    const result = await window.socialSwitch.renameFolder(folderId, newName);
+    const result = await window.socialSwitch.renameFolder(folderBeingRenamed, newName);
     state.folders = result.folders;
     render();
+    renameDialog.close();
   } catch (error) {
     showError(error.message);
+  } finally {
+    saveButton.disabled = false;
   }
+});
+
+$('#rename-folder-name').addEventListener('input', event => {
+  event.target.setCustomValidity('');
 });
 
 accountList.addEventListener('click', async event => {
@@ -223,7 +239,7 @@ accountList.addEventListener('contextmenu', async event => {
   if (!profile) return;
 
   const confirmed = confirm(
-    \`Remove "\${profile.label}"?\\n\\nThis also deletes its locally stored cookies and session data.\`
+    'Remove "' + profile.label + '"?\n\nThis also deletes its locally stored cookies and session data.'
   );
   if (!confirmed) return;
 
@@ -268,7 +284,7 @@ window.socialSwitch.onLoading(loading => {
   loadingIndicator.classList.toggle('visible', loading);
 });
 window.socialSwitch.onError(error => {
-  showError(\`Page could not load (\${error.code}): \${error.description}\`);
+  showError('Page could not load (' + error.code + '): ' + error.description);
 });
 
 new ResizeObserver(scheduleLayout).observe($('#webview-slot'));
