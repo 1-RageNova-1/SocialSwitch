@@ -111,8 +111,9 @@ folderList.addEventListener('click', async event => {
   }
 });
 
-// Right-click a folder to rename it.
-folderList.addEventListener('contextmenu', event => {
+// Right-click a folder to rename it. Hide the Electron site view first:
+// WebContentsView is composited separately and can otherwise cover HTML dialogs.
+folderList.addEventListener('contextmenu', async event => {
   const button = event.target.closest('[data-folder]');
   if (!button) return;
   event.preventDefault();
@@ -120,9 +121,16 @@ folderList.addEventListener('contextmenu', event => {
   folderBeingRenamed = button.dataset.folder;
   const currentName = state.folders?.[folderBeingRenamed] || DEFAULT_FOLDERS[folderBeingRenamed];
   $('#rename-folder-name').value = currentName;
-  renameDialog.showModal();
-  $('#rename-folder-name').focus();
-  $('#rename-folder-name').select();
+
+  try {
+    await window.socialSwitch.setSocialViewVisible(false);
+    renameDialog.showModal();
+    $('#rename-folder-name').focus();
+    $('#rename-folder-name').select();
+  } catch (error) {
+    folderBeingRenamed = null;
+    showError(error.message);
+  }
 });
 
 $('#cancel-rename').addEventListener('click', () => renameDialog.close());
@@ -130,6 +138,8 @@ $('#close-rename').addEventListener('click', () => renameDialog.close());
 
 renameDialog.addEventListener('close', () => {
   folderBeingRenamed = null;
+  window.socialSwitch.setSocialViewVisible(hasActiveProfileInSelectedFolder())
+    .catch(error => showError(error.message));
 });
 
 $('#rename-form').addEventListener('submit', async event => {
@@ -185,8 +195,9 @@ $('#add-account').addEventListener('click', async () => {
     state.folders?.[selectedFolder] || DEFAULT_FOLDERS[selectedFolder];
   updateSelectedServiceIcon();
   try {
+    // Hide the separate Electron site view before opening the HTML dialog.
     await window.socialSwitch.setSocialViewVisible(false);
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     $('#account-name').focus();
   } catch (error) {
     showError(error.message);
