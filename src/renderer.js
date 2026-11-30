@@ -126,6 +126,7 @@ folderList.addEventListener('contextmenu', event => {
 });
 
 $('#cancel-rename').addEventListener('click', () => renameDialog.close());
+$('#close-rename').addEventListener('click', () => renameDialog.close());
 
 renameDialog.addEventListener('close', () => {
   folderBeingRenamed = null;
