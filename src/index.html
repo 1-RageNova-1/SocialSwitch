@@ -1,0 +1,112 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SocialSwitch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-mark" src="../assets/icon.png" alt="SocialSwitch logo">
+        <div>
+          <div class="brand-name">SocialSwitch</div>
+          <div class="brand-caption">YOUR SOCIAL SPACE</div>
+        </div>
+      </div>
+
+      <div class="section-label spaces-label">SPACES</div>
+
+      <div id="folder-list" class="folder-list">
+        <button class="folder-item active" data-folder="perso">
+          <span class="folder-icon">▰</span>
+          <span class="folder-name">Perso</span>
+          <span class="folder-count" id="perso-count">3</span>
+        </button>
+
+        <button class="folder-item" data-folder="work">
+          <span class="folder-icon">▱</span>
+          <span class="folder-name">Work</span>
+          <span class="folder-count" id="work-count">0</span>
+        </button>
+      </div>
+
+      <div class="accounts-heading">
+        <span class="section-label">ACCOUNTS</span>
+        <button id="add-account" class="icon-button add-button" title="Add account" aria-label="Add account">＋</button>
+      </div>
+
+      <div id="account-list" class="account-list"></div>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-indicator">
+          <span class="status-dot"></span>
+          <span>Sessions stored locally</span>
+        </div>
+        <div class="version">SOCIALSWITCH 0.1.0</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <section class="browser-stage">
+        <div id="webview-slot" class="webview-slot">
+          <div class="welcome" id="welcome">
+            <img class="welcome-orb" src="../assets/icon.png" alt="SocialSwitch logo">
+            <h1>Your social space.</h1>
+            <p>Select an account from the sidebar or add a new one to get started.</p>
+            <div class="welcome-note">Each account uses its own persistent Chromium session.</div>
+          </div>
+
+          <div class="loading-indicator" id="loading-indicator">
+            <span></span> Loading page…
+          </div>
+
+          <div class="error-toast" id="error-toast"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="add-dialog" class="modal">
+    <form id="add-form">
+      <div class="modal-top">
+        <div>
+          <div class="eyebrow">NEW PROFILE</div>
+          <h2>Add an account</h2>
+        </div>
+        <button type="button" id="close-dialog" class="icon-button close-button" aria-label="Close">×</button>
+      </div>
+
+      <div class="destination-folder">
+        <span class="destination-icon">▰</span>
+        <span>Adding to</span>
+        <strong id="destination-folder-name">Perso</strong>
+      </div>
+
+      <label for="service-select">Platform</label>
+      <select id="service-select">
+        <option value="snapchat">Snapchat</option>
+        <option value="tiktok">TikTok</option>
+        <option value="instagram">Instagram</option>
+        <option value="discord">Discord</option>
+      </select>
+
+      <label for="account-name">Account label</label>
+      <input id="account-name" maxlength="48" placeholder="e.g. Personal, Work, Creator" required>
+
+      <p class="modal-hint">A separate browser session and cookie store will be created for this account.</p>
+
+      <div class="modal-actions">
+        <button type="button" id="cancel-add" class="secondary-button">Cancel</button>
+        <button type="submit" class="primary-button" id="create-account">Create account</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

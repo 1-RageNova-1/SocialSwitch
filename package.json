@@ -1,0 +1,30 @@
+{
+  "name": "socialswitch",
+  "version": "0.1.0",
+  "description": "A multi-account social web client for Linux",
+  "main": "src/main.js",
+  "author": "SocialSwitch",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "dev.socialswitch.desktop",
+    "productName": "SocialSwitch",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Network",
+      "icon": "assets/icon.png"
+    }
+  }
+}

@@ -1,0 +1,603 @@
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --panel: #11141c;
+  --panel-2: #171b25;
+  --line: rgba(255,255,255,.075);
+  --text: #f3f5fa;
+  --muted: #858da0;
+  --accent: #9a7cff;
+  --accent-soft: rgba(154,124,255,.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 252px minmax(0,1fr);
+  background: var(--bg);
+}
+
+.sidebar {
+  background: #10131a;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 23px 15px 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 7px 31px;
+}
+
+.brand-mark, .welcome-orb {
+  display: block;
+  object-fit: cover;
+  flex: none;
+  background: #0b0d12;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+
+.brand-name {
+  font-weight: 750;
+  font-size: 15px;
+  letter-spacing: -.4px;
+}
+
+.brand-caption, .eyebrow, .section-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.35px;
+}
+
+.brand-caption {
+  margin-top: 3px;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.section-label {
+  padding: 0 8px;
+}
+
+.spaces-label {
+  margin-bottom: 11px;
+}
+
+.folder-list {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 29px;
+}
+
+.folder-item {
+  width: 100%;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  color: #aab1c0;
+  background: transparent;
+  text-align: left;
+  transition: background .15s ease, color .15s ease;
+}
+
+.folder-item:hover {
+  color: white;
+  background: rgba(255,255,255,.045);
+}
+
+.folder-item.active {
+  color: white;
+  background: var(--accent-soft);
+}
+
+.folder-icon {
+  width: 20px;
+  display: grid;
+  place-items: center;
+  color: #c1a9ff;
+  font-size: 17px;
+}
+
+.folder-name {
+  flex: 1;
+  font-weight: 650;
+}
+
+.folder-count {
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.055);
+  color: #8d96a8;
+  font-size: 10px;
+  text-align: center;
+}
+
+.folder-item.active .folder-count {
+  color: #d7caff;
+  background: rgba(154,124,255,.18);
+}
+
+.accounts-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 4px;
+  margin-bottom: 9px;
+}
+
+.icon-button {
+  border: 0;
+  color: #9ca4b6;
+  background: transparent;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.icon-button:hover {
+  background: rgba(255,255,255,.08);
+  color: white;
+}
+
+.account-list {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  overflow: auto;
+  min-height: 0;
+}
+
+.account-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 9px;
+  color: #aab1c0;
+  background: transparent;
+  text-align: left;
+  transition: .15s ease;
+}
+
+.account-item:hover {
+  background: rgba(255,255,255,.045);
+  color: white;
+}
+
+.account-item.active {
+  background: rgba(255,255,255,.075);
+  color: white;
+}
+
+/* Platform logos in the sidebar */
+
+.account-service-icon {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 7px;
+  overflow: hidden;
+  background: rgba(255,255,255,.045);
+}
+
+.account-service-icon img {
+  display: block;
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.account-icon-snapchat {
+  background: rgba(255,252,0,.10);
+}
+
+.account-icon-tiktok {
+  background: rgba(255,255,255,.075);
+}
+
+.account-icon-tiktok img {
+  filter: brightness(0) invert(1);
+}
+
+.account-icon-instagram {
+  background: rgba(225,48,108,.12);
+}
+
+.account-icon-discord {
+  background: rgba(88,101,242,.15);
+}
+
+.account-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.empty-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 27px 8px;
+  color: #929bad;
+  text-align: center;
+  font-size: 11px;
+}
+
+.empty-folder-icon {
+  color: #777f91;
+  font-size: 23px;
+  margin-bottom: 2px;
+}
+
+.empty-folder small {
+  color: #626b7d;
+  font-size: 10px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 17px 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.privacy-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8e97a8;
+  font-size: 10px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #48c99a;
+  box-shadow: 0 0 8px rgba(72,201,154,.5);
+}
+
+.version {
+  margin-top: 13px;
+  color: #535b6b;
+  font-size: 8px;
+  letter-spacing: 1.1px;
+}
+
+.main-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b0d12;
+  overflow: hidden;
+}
+
+.browser-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #fff;
+  overflow: hidden;
+}
+
+.webview-slot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.welcome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 50% 40%,#1b1b2c 0,#10131b 45%,#0d1017 100%);
+  text-align: center;
+}
+
+.welcome-orb {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: -.8px;
+}
+
+.welcome p {
+  color: #8d96a8;
+  margin: 10px 0 0;
+}
+
+.welcome-note {
+  margin-top: 28px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: #788296;
+  font-size: 10px;
+}
+
+.loading-indicator {
+  display: none;
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  z-index: 5;
+  padding: 8px 11px;
+  background: rgba(15,18,26,.88);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #d0d5df;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.loading-indicator.visible {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-indicator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a58cff;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .3;
+  }
+}
+
+.error-toast {
+  display: none;
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  right: 15px;
+  z-index: 6;
+  padding: 11px 14px;
+  background: #351f27;
+  border: 1px solid #6d3748;
+  border-radius: 9px;
+  color: #ffd9e2;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.error-toast.visible {
+  display: block;
+}
+
+/* Add account dialog */
+
+.modal {
+  width: min(420px,calc(100vw - 32px));
+  padding: 0;
+  color: var(--text);
+  background: #171b25;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 15px;
+  box-shadow: 0 25px 90px rgba(0,0,0,.6);
+}
+
+.modal::backdrop {
+  background: rgba(3,5,10,.72);
+  backdrop-filter: blur(5px);
+}
+
+.modal form {
+  padding: 23px;
+}
+
+.modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal h2 {
+  margin: 6px 0 0;
+  font-size: 20px;
+  letter-spacing: -.5px;
+}
+
+.close-button {
+  font-size: 23px;
+}
+
+.destination-folder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 11px;
+  margin-bottom: 19px;
+  border: 1px solid rgba(154,124,255,.2);
+  border-radius: 8px;
+  background: rgba(154,124,255,.08);
+  color: #aeb5c5;
+  font-size: 11px;
+}
+
+.destination-icon {
+  color: #c1a9ff;
+  font-size: 15px;
+}
+
+.destination-folder strong {
+  color: #e0d7ff;
+  font-weight: 700;
+}
+
+.modal label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #b9c0ce;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* Platform selector with real SVG preview */
+
+.platform-select-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.platform-preview {
+  width: 42px;
+  height: 39px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+  background: #10131b;
+}
+
+.service-preview-icon {
+  width: 21px;
+  height: 21px;
+  display: block;
+  object-fit: contain;
+}
+
+.service-icon-tiktok {
+  filter: brightness(0) invert(1);
+}
+
+.platform-select-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal input, .modal select {
+  width: 100%;
+  height: 39px;
+  padding: 0 11px;
+  color: #f4f5f8;
+  background: #10131b;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+  outline: none;
+}
+
+.modal input:focus, .modal select:focus {
+  border-color: #9276f4;
+}
+
+.modal-hint {
+  color: #80899b;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 13px 0 20px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.secondary-button, .primary-button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.secondary-button {
+  color: #b5bdca;
+  background: #222735;
+}
+
+.secondary-button:hover {
+  background: #2b3142;
+  color: white;
+}
+
+.primary-button {
+  color: white;
+  background: #8064e8;
+  border-color: #8064e8;
+}
+
+.primary-button:hover {
+  background: #9278f1;
+}
+
+.primary-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+@media (max-width: 1050px) {
+  .app-shell {
+    grid-template-columns: 215px minmax(0,1fr);
+  }
+
+  .sidebar {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+}
